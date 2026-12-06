@@ -1,0 +1,150 @@
+{
+  "domain": "CORP.CONTOSO.LOCAL",
+  "domain_sid": "S-1-5-21-397955417-626881126-188441402",
+  "forest_functional_level": "Windows Server 2016",
+  "users": [
+    {
+      "sam_account_name": "krbtgt",
+      "sid": "S-1-5-21-397955417-626881126-188441402-502",
+      "distinguished_name": "CN=krbtgt,CN=Users,DC=corp,DC=contoso,DC=local",
+      "is_tier0": true,
+      "service_principal_names": [],
+      "encryption_types": ["AES256_CTS_HMAC_SHA1_96"],
+      "dont_req_preauth": false,
+      "trusted_for_delegation": false
+    },
+    {
+      "sam_account_name": "da_rturner",
+      "sid": "S-1-5-21-397955417-626881126-188441402-1001",
+      "distinguished_name": "CN=da_rturner,OU=Tier0,OU=AdminAccounts,DC=corp,DC=contoso,DC=local",
+      "is_tier0": true,
+      "service_principal_names": [],
+      "encryption_types": ["AES256_CTS_HMAC_SHA1_96"],
+      "dont_req_preauth": false,
+      "trusted_for_delegation": false
+    },
+    {
+      "sam_account_name": "svc_sql",
+      "sid": "S-1-5-21-397955417-626881126-188441402-1105",
+      "distinguished_name": "CN=svc_sql,OU=ServiceAccounts,DC=corp,DC=contoso,DC=local",
+      "is_tier0": false,
+      "service_principal_names": [
+        "MSSQLSvc/sql01.corp.contoso.local:1433",
+        "MSSQLSvc/sql01.corp.contoso.local"
+      ],
+      "encryption_types": ["RC4_HMAC_MD5"],
+      "dont_req_preauth": false,
+      "trusted_for_delegation": false
+    },
+    {
+      "sam_account_name": "legacy_scanner",
+      "sid": "S-1-5-21-397955417-626881126-188441402-1120",
+      "distinguished_name": "CN=legacy_scanner,OU=ServiceAccounts,DC=corp,DC=contoso,DC=local",
+      "is_tier0": false,
+      "service_principal_names": [],
+      "encryption_types": ["RC4_HMAC_MD5"],
+      "dont_req_preauth": true,
+      "trusted_for_delegation": false
+    },
+    {
+      "sam_account_name": "john.intern",
+      "sid": "S-1-5-21-397955417-626881126-188441402-1205",
+      "distinguished_name": "CN=john.intern,OU=Contractors,DC=corp,DC=contoso,DC=local",
+      "is_tier0": false,
+      "service_principal_names": [],
+      "encryption_types": ["AES256_CTS_HMAC_SHA1_96"],
+      "dont_req_preauth": false,
+      "trusted_for_delegation": false
+    },
+    {
+      "sam_account_name": "sarah.operator",
+      "sid": "S-1-5-21-397955417-626881126-188441402-1209",
+      "distinguished_name": "CN=sarah.operator,OU=ITOperations,DC=corp,DC=contoso,DC=local",
+      "is_tier0": false,
+      "service_principal_names": [],
+      "encryption_types": ["AES256_CTS_HMAC_SHA1_96"],
+      "dont_req_preauth": false,
+      "trusted_for_delegation": false
+    }
+  ],
+  "computers": [
+    {
+      "sam_account_name": "DC01$",
+      "sid": "S-1-5-21-397955417-626881126-188441402-1000",
+      "distinguished_name": "CN=DC01,OU=Domain Controllers,DC=corp,DC=contoso,DC=local",
+      "is_tier0": true,
+      "trusted_for_delegation": false
+    },
+    {
+      "sam_account_name": "WEB-FRONT01$",
+      "sid": "S-1-5-21-397955417-626881126-188441402-2005",
+      "distinguished_name": "CN=WEB-FRONT01,OU=WebServers,DC=corp,DC=contoso,DC=local",
+      "is_tier0": false,
+      "trusted_for_delegation": true
+    }
+  ],
+  "groups": [
+    {
+      "name": "Domain Admins",
+      "sid": "S-1-5-21-397955417-626881126-188441402-512",
+      "is_tier0": true,
+      "members": ["da_rturner"]
+    },
+    {
+      "name": "Enterprise Admins",
+      "sid": "S-1-5-21-397955417-626881126-188441402-519",
+      "is_tier0": true,
+      "members": []
+    },
+    {
+      "name": "HelpDesk Tier 1",
+      "sid": "S-1-5-21-397955417-626881126-188441402-1050",
+      "is_tier0": false,
+      "members": ["john.intern"]
+    },
+    {
+      "name": "Server Maintenance",
+      "sid": "S-1-5-21-397955417-626881126-188441402-1055",
+      "is_tier0": false,
+      "members": ["sarah.operator"]
+    },
+    {
+      "name": "Tier 0 Access Operators",
+      "sid": "S-1-5-21-397955417-626881126-188441402-1090",
+      "is_tier0": true,
+      "members": []
+    }
+  ],
+  "acls": [
+    {
+      "principal": "john.intern",
+      "target": "HelpDesk Tier 1",
+      "right": "MemberOf"
+    },
+    {
+      "principal": "HelpDesk Tier 1",
+      "target": "svc_sql",
+      "right": "GenericAll"
+    },
+    {
+      "principal": "svc_sql",
+      "target": "Domain Admins",
+      "right": "WriteDacl"
+    },
+    {
+      "principal": "sarah.operator",
+      "target": "Server Maintenance",
+      "right": "MemberOf"
+    },
+    {
+      "principal": "Server Maintenance",
+      "target": "WEB-FRONT01$",
+      "right": "AdminTo"
+    },
+    {
+      "principal": "legacy_scanner",
+      "target": "CORP.CONTOSO.LOCAL",
+      "right": "DS-Replication-Get-Changes-All"
+    }
+  ]
+}
